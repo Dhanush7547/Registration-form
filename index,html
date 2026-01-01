@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <!-- CSS -->
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: #ffffff;
+            padding: 25px 30px;
+            width: 380px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        input[type="email"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: none;
+        }
+
+        .inline {
+            margin-top: 8px;
+        }
+
+        .inline input {
+            margin-right: 5px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5a67d8;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>REGISTRATION FORM</h1>
+
+        <form id="regForm">
+
+            <label>Username</label>
+            <input type="text" id="name" placeholder="Enter your name">
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter your PIN">
+
+            <label>Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+
+            <label>Gender</label>
+            <div class="inline">
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+                <input type="radio" name="gender" value="Other"> Other
+            </div>
+
+            <label>Skills</label>
+            <div class="inline">
+                <input type="checkbox" value="Java"> Java
+                <input type="checkbox" value="SQL"> SQL
+                <input type="checkbox" value="HTML"> HTML
+                <input type="checkbox" value="CSS"> CSS
+            </div>
+
+            <label>Vijay Movie Names</label>
+            <select>
+                <option value="">Select here</option>
+                <option>Thuppakki</option>
+                <option>Kaavalan</option>
+                <option>Leo</option>
+                <option>Master</option>
+                <option>Ghilli</option>
+                <option>Bigil</option>
+                <option>Mersal</option>
+            </select>
+
+            <label>Enter your suggestion</label>
+            <textarea id="message" rows="4" placeholder="Type your suggestion..."></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        document.getElementById("regForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value.trim();
+            let password = document.getElementById("password").value.trim();
+            let email = document.getElementById("email").value.trim();
+            let message = document.getElementById("message").value.trim();
+
+            if (name === "") {
+                alert("Please enter your name");
+                return;
+            }
+
+            if (password.length < 4) {
+                alert("Password must be at least 4 characters");
+                return;
+            }
+
+            if (email === "") {
+                alert("Please enter your email");
+                return;
+            }
+
+            if (message === "") {
+                alert("Please enter your suggestion");
+                return;
+            }
+
+            alert("Registration Successful ✅");
+            document.getElementById("regForm").reset();
+        });
+    </script>
+
+</body>
+</html>
